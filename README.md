@@ -60,6 +60,81 @@ A web application to conduct a **TVET Skill Gap Survey between Institutions of H
 
 ---
 
+## File Structure
+
+```text
+tvet_survey/
+├── index.php                    # Public survey form & suggestion modals
+├── api.php                      # Central JSON AJAX API endpoint
+├── script.js                    # Frontend cascaded dropdowns & modal handlers
+├── style.css                    # Application stylesheet
+├── config.php.example           # Config template (DB & Gemini API key)
+│
+├── login.php                    # Admin login
+├── logout.php                   # Admin logout
+├── menu.php                     # Admin navigation menu
+├── admin.php                    # Admin dashboard (states, IPT, courses, users)
+├── responden.php                # Survey respondent submissions view
+├── skills.php                   # Official skills management
+├── analisa_ai.php               # AI skill-gap analysis (Google Gemini)
+│
+├── cadang_institusi.php         # Review suggested IPTs (temp_institutes)
+├── cadang_kursus.php            # Review suggested courses (temp_courses)
+├── cadang_skill.php             # Review suggested skills (temp_skills)
+├── industry_framework.php       # Industry skills framework viewer
+├── industry_skills_helper.php   # Industry skills helper functions
+├── import_industry_skills.php   # CSV-to-DB importer for industry skills
+│
+├── full_install.sql             # Complete MySQL schema + seed data
+├── database.sql                 # Base MySQL schema
+├── industry_skills.sql          # Industry framework SQL data
+├── skill_Industries.csv         # Industry skills dataset (CSV)
+├── skill_Industries.pdf         # Industry skills reference (PDF)
+│
+├── README.md                    # Project documentation
+├── .gitignore                   # Git ignore rules
+└── (* copy*.php)                # Legacy backup copies (5 files)
+```
+
+---
+
+## Database Structure (`survey_ipt`)
+
+The MySQL database consists of **12 core tables** (plus `temp_course` / `temp_institute` compatibility views in `full_install.sql`):
+
+### 1. Master / Reference Tables
+- **`states`**: `id`, `state_name`, `status` (`enable`/`disable`), `created_at`
+- **`institutes`**: `id`, `state_id` → `states.id`, `institute_name`, `status` (`enable`/`disable`), `created_at`
+- **`courses`**: `id`, `institute_id` → `institutes.id`, `course_name`, `campus_branch`, `qualification_level`, `status` (`enable`/`disable`), `created_at`
+- **`skills`**: `id`, `skill_name`, `skill_type` (`technical`/`soft`), `qualification_level`, `created_at`
+
+### 2. Survey Submissions
+- **`survey_submissions`**: `id`, `respondent_name`, `respondent_email`, `respondent_position`, `state_id`, `institute_id`, `course_id`, `annual_intake`, `submitted_at`
+- **`survey_submission_skills`**: `id`, `submission_id` → `survey_submissions.id`, `skill_id` → `skills.id`
+
+### 3. User Suggestions (Pending Admin Review)
+- **`temp_institutes`**: `id`, `state_id` → `states.id`, `institute_name`, `status` (`KIV`/`Approve`), `created_at`
+- **`temp_courses`**: `id`, `institute_id` → `institutes.id`, `course_name`, `campus_branch`, `qualification_level`, `status` (`KIV`/`Approve`), `created_at`
+- **`temp_skills`**: `id`, `skill_name`, `skill_type` (`technical`/`soft`), `qualification_level`, `skill_description`, `status` (`KIV`/`Approve`), `created_at`
+
+### 4. Industry Framework & Admin
+- **`industry_skills_framework`**: `id`, `focus_area`, `job_area`, `job_position`, `job_description`, `soft_skills_raw`, `technical_skills_raw`, `total_soft_skills`, `total_technical_skills`, `created_at`
+- **`industry_job_required_skills`**: `id`, `framework_id` → `industry_skills_framework.id`, `skill_name`, `skill_type` (`technical`/`soft`), `created_at`
+- **`admin_users`**: `id`, `username`, `password_hash`, `full_name`, `role`, `created_at`
+
+```mermaid
+erDiagram
+    states ||--o{ institutes : "has"
+    institutes ||--o{ courses : "offers"
+    states ||--o{ temp_institutes : "suggested in"
+    institutes ||--o{ temp_courses : "suggested for"
+    survey_submissions ||--o{ survey_submission_skills : "selects"
+    skills ||--o{ survey_submission_skills : "referenced by"
+    industry_skills_framework ||--o{ industry_job_required_skills : "requires"
+```
+
+---
+
 ## Setup & Installation
 
 1. **Configure database & API settings:**
