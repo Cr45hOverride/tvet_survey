@@ -10,6 +10,14 @@ header('Access-Control-Allow-Methods: GET, POST');
 
 require_once __DIR__ . '/config.php';
 
+/**
+ * Safely get string length even if the mbstring extension is not enabled.
+ */
+function safeStrLen($str)
+{
+    return function_exists('mb_strlen') ? mb_strlen($str, 'UTF-8') : strlen($str);
+}
+
 $action = $_GET['action'] ?? ($_POST['action'] ?? '');
 
 try {
@@ -855,7 +863,7 @@ try {
                 exit;
             }
 
-            if (mb_strlen($institute_name) < 3) {
+            if (safeStrLen($institute_name) < 3) {
                 echo json_encode(['status' => 'error', 'message' => 'Nama institusi mestilah sekurang-kurangnya 3 aksara.']);
                 exit;
             }
@@ -1075,7 +1083,7 @@ try {
                 exit;
             }
 
-            if (mb_strlen($course_name) < 3) {
+            if (safeStrLen($course_name) < 3) {
                 echo json_encode(['status' => 'error', 'message' => 'Nama kursus mestilah sekurang-kurangnya 3 aksara.']);
                 exit;
             }
@@ -1319,7 +1327,7 @@ try {
                 exit;
             }
 
-            if (mb_strlen($skill_name) < 2) {
+            if (safeStrLen($skill_name) < 2) {
                 echo json_encode(['status' => 'error', 'message' => 'Nama kemahiran mestilah sekurang-kurangnya 2 aksara.']);
                 exit;
             }
@@ -1532,7 +1540,7 @@ try {
     }
 } catch (PDOException $e) {
     echo json_encode(['status' => 'error', 'message' => 'Ralat Pangkalan Data: ' . $e->getMessage()]);
-} catch (Exception $e) {
+} catch (Throwable $e) {
     echo json_encode(['status' => 'error', 'message' => 'Ralat: ' . $e->getMessage()]);
 }
 ?>
