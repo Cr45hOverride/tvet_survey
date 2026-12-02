@@ -270,8 +270,7 @@ $enabledCourses = $db->query("SELECT id, institute_id, course_name, campus_branc
 
         <footer>
             <p>&copy;
-                <?php echo date('Y'); ?> Sistem Tinjauan Program Kejuruteraan IPT Malaysia | Develop by : TD9
-                KISMEC
+                <?php echo date('Y'); ?> Sistem Tinjauan Program TVET IPT Malaysia | Develop by : TD9 | Version : 2.1 | KISMEC
             </p>
         </footer>
     </div>

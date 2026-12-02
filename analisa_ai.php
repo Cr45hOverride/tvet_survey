@@ -41,7 +41,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'generate_ai') {
     if (empty($apiKey)) {
         echo json_encode([
             'status' => 'error',
-            'message' => 'Gemini API Key tidak ditemui. Sila tetapkan pemalar GEMINI_API_KEY di dalam config.php atau masukkan melalui borang antaramuka.'
+            'message' => 'API Key tidak ditemui. Sila tetapkan pemalar GEMINI_API_KEY di dalam config.php atau masukkan melalui borang antaramuka.'
         ]);
         exit;
     }
@@ -97,8 +97,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'generate_ai') {
     ];
 
     // Fungsi pembantu cURL ke Gemini
-    function callGeminiEndpoint($selectedModel, $key, $body)
-    {
+    function callGeminiEndpoint($selectedModel, $key, $body) {
         $url = "https://generativelanguage.googleapis.com/v1beta/models/" . urlencode($selectedModel) . ":generateContent?key=" . urlencode($key);
         $ch = curl_init($url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -126,8 +125,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'generate_ai') {
     if ($httpCode === 404) {
         $fallbacks = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
         foreach ($fallbacks as $fbModel) {
-            if ($fbModel === $model)
-                continue;
+            if ($fbModel === $model) continue;
             list($fbHttpCode, $fbResponse, $fbCurlError) = callGeminiEndpoint($fbModel, $apiKey, $apiPayload);
             if ($fbHttpCode === 200) {
                 $httpCode = $fbHttpCode;
@@ -201,7 +199,7 @@ if (!empty($kemahiranInsaniah) && $kemahiranInsaniah !== 'Tiada kemahiran insani
 }
 
 $pageBrandIcon = 'fa-solid fa-wand-magic-sparkles';
-$pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
+$pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Harmonis)';
 ?>
 <!DOCTYPE html>
 <html lang="ms">
@@ -209,7 +207,7 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analisis Kesesuaian Kerjaya AI (Google Gemini) | Sistem Tinjauan IPT</title>
+    <title>Analisis Kesesuaian Kerjaya AI (Harmonis AI) | Sistem Tinjauan IPT</title>
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Marked.js untuk render Markdown ke HTML yang cantik -->
@@ -558,12 +556,10 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
                 transform: scale(0.95);
                 box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.6);
             }
-
             70% {
                 transform: scale(1.05);
                 box-shadow: 0 0 0 20px rgba(168, 85, 247, 0);
             }
-
             100% {
                 transform: scale(0.95);
                 box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
@@ -610,7 +606,6 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
         }
 
         @media print {
-
             .navbar,
             .ai-hero-card,
             .glass-card:not(.report-card),
@@ -651,29 +646,24 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
         <?php include __DIR__ . '/menu.php'; ?>
 
         <!-- Navigasi Pintar: Kembali ke Modul Analisis Jurang -->
-        <div
-            style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
             <a href="industry_framework.php" class="nav-btn" style="text-decoration: none;">
                 <i class="fa-solid fa-arrow-left"></i> Kembali ke Pemetaan Industri (IndSF)
             </a>
-            <span class="badge-step"
-                style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.35);">
+            <span class="badge-step" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.35);">
                 <i class="fa-solid fa-robot"></i> Modul Analisis AI Eksekutif HR
             </span>
         </div>
 
         <!-- HERO SECTION: MAKLUMAT GRADUAN & KEMAHIRAN YANG DIHANTAR -->
         <div class="ai-hero-card">
-            <div
-                style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
                 <div style="display: flex; align-items: center; gap: 0.9rem;">
-                    <div
-                        style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.25)); border: 1px solid rgba(168, 85, 247, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #c084fc;">
+                    <div style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.25)); border: 1px solid rgba(168, 85, 247, 0.4); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #c084fc;">
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
                     <div>
-                        <div
-                            style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+                        <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
                             Profil Graduan / Responden
                         </div>
                         <h2 style="font-size: 1.4rem; font-weight: 800; color: #f8fafc; margin: 0;">
@@ -692,24 +682,21 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
             <div class="profile-grid">
                 <div class="profile-item">
                     <span class="profile-label"><i class="fa-solid fa-building-columns"></i> Nama Institusi</span>
-                    <span class="profile-val"
-                        id="dispInstitusi"><?php echo htmlspecialchars($namaInstitusi ?: 'Belum dinyatakan'); ?></span>
+                    <span class="profile-val" id="dispInstitusi"><?php echo htmlspecialchars($namaInstitusi ?: 'Belum dinyatakan'); ?></span>
                 </div>
                 <div class="profile-item">
                     <span class="profile-label"><i class="fa-solid fa-book-open"></i> Nama Kursus</span>
-                    <span class="profile-val"
-                        id="dispKursus"><?php echo htmlspecialchars($namaKursus ?: 'Belum dinyatakan'); ?></span>
+                    <span class="profile-val" id="dispKursus"><?php echo htmlspecialchars($namaKursus ?: 'Belum dinyatakan'); ?></span>
                 </div>
                 <div class="profile-item">
                     <span class="profile-label"><i class="fa-solid fa-certificate"></i> Tahap Kelayakan</span>
-                    <span class="profile-val"
-                        id="dispTahap"><?php echo htmlspecialchars($tahapKelayakan ?: 'Belum dinyatakan'); ?></span>
+                    <span class="profile-val" id="dispTahap"><?php echo htmlspecialchars($tahapKelayakan ?: 'Belum dinyatakan'); ?></span>
                 </div>
                 <?php if (!empty($namaResponden)): ?>
-                    <div class="profile-item">
-                        <span class="profile-label"><i class="fa-solid fa-user-tag"></i> Nama Penuh Responden</span>
-                        <span class="profile-val"><?php echo htmlspecialchars($namaResponden); ?></span>
-                    </div>
+                <div class="profile-item">
+                    <span class="profile-label"><i class="fa-solid fa-user-tag"></i> Nama Penuh Responden</span>
+                    <span class="profile-val"><?php echo htmlspecialchars($namaResponden); ?></span>
+                </div>
                 <?php endif; ?>
             </div>
 
@@ -724,12 +711,10 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
                     <div id="wrapperTechChips">
                         <?php if (!empty($arrTech)): ?>
                             <?php foreach ($arrTech as $t): ?>
-                                <span class="skill-tag tech"><i class="fa-solid fa-wrench"></i>
-                                    <?php echo htmlspecialchars($t); ?></span>
+                                <span class="skill-tag tech"><i class="fa-solid fa-wrench"></i> <?php echo htmlspecialchars($t); ?></span>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <small
-                                style="color: var(--text-muted);"><?php echo htmlspecialchars($kemahiranTeknikal ?: 'Tiada kemahiran teknikal direkodkan'); ?></small>
+                            <small style="color: var(--text-muted);"><?php echo htmlspecialchars($kemahiranTeknikal ?: 'Tiada kemahiran teknikal direkodkan'); ?></small>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -743,12 +728,10 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
                     <div id="wrapperSoftChips">
                         <?php if (!empty($arrSoft)): ?>
                             <?php foreach ($arrSoft as $s): ?>
-                                <span class="skill-tag soft"><i class="fa-solid fa-brain"></i>
-                                    <?php echo htmlspecialchars($s); ?></span>
+                                <span class="skill-tag soft"><i class="fa-solid fa-brain"></i> <?php echo htmlspecialchars($s); ?></span>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <small
-                                style="color: var(--text-muted);"><?php echo htmlspecialchars($kemahiranInsaniah ?: 'Tiada kemahiran insaniah direkodkan'); ?></small>
+                            <small style="color: var(--text-muted);"><?php echo htmlspecialchars($kemahiranInsaniah ?: 'Tiada kemahiran insaniah direkodkan'); ?></small>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -757,17 +740,14 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
 
         <!-- FORM INPUT: SASARAN PEKERJAAN & KONFIGURASI AI -->
         <main class="glass-card" style="border-color: rgba(168, 85, 247, 0.35); padding: 2rem 2.25rem;">
-            <div
-                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;">
-                <h2 class="card-title"
-                    style="margin: 0; display: flex; align-items: center; gap: 0.65rem; font-size: 1.45rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;">
+                <h2 class="card-title" style="margin: 0; display: flex; align-items: center; gap: 0.65rem; font-size: 1.45rem;">
                     <i class="fa-solid fa-briefcase" style="color: #c084fc;"></i>
                     <span>Maklumat Sasaran Pekerjaan & Konfigurasi AI</span>
                 </h2>
             </div>
             <p class="card-subtitle" style="margin-bottom: 1.5rem;">
-                Sila masukkan jawatan yang disasarkan dan nama syarikat yang ingin dipohon untuk dinilai oleh Pengurus
-                HR maya (30 tahun pengalaman sektor elektrik & elektronik).
+                Sila masukkan jawatan yang disasarkan dan nama syarikat yang ingin dipohon untuk dinilai oleh Pengurus HR maya (30 tahun pengalaman sektor elektrik & elektronik).
             </p>
 
             <!-- Alert Box -->
@@ -778,23 +758,19 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
                 <input type="hidden" id="inputNamaInstitusi" value="<?php echo htmlspecialchars($namaInstitusi); ?>">
                 <input type="hidden" id="inputNamaKursus" value="<?php echo htmlspecialchars($namaKursus); ?>">
                 <input type="hidden" id="inputTahapKelayakan" value="<?php echo htmlspecialchars($tahapKelayakan); ?>">
-                <input type="hidden" id="inputKemahiranTeknikal"
-                    value="<?php echo htmlspecialchars($kemahiranTeknikal); ?>">
-                <input type="hidden" id="inputKemahiranInsaniah"
-                    value="<?php echo htmlspecialchars($kemahiranInsaniah); ?>">
+                <input type="hidden" id="inputKemahiranTeknikal" value="<?php echo htmlspecialchars($kemahiranTeknikal); ?>">
+                <input type="hidden" id="inputKemahiranInsaniah" value="<?php echo htmlspecialchars($kemahiranInsaniah); ?>">
                 <input type="hidden" id="inputNamaResponden" value="<?php echo htmlspecialchars($namaResponden); ?>">
 
                 <!-- Row 1: Nama Jawatan & Nama Syarikat (Wajib) -->
                 <div class="form-row">
                     <div class="form-group">
                         <label for="nama_jawatan" class="form-label">
-                            <span><i class="fa-solid fa-user-tie" style="color:#38bdf8;"></i> Nama Jawatan <span
-                                    style="color:#ef4444;">*</span></span>
+                            <span><i class="fa-solid fa-user-tie" style="color:#38bdf8;"></i> Nama Jawatan <span style="color:#ef4444;">*</span></span>
                             <span class="badge-step">Input Wajib</span>
                         </label>
                         <input type="text" id="nama_jawatan" name="nama_jawatan" class="custom-input"
-                            placeholder="cth: Jurutera Ujian (Test Engineer) / Juruteknik SMT" required
-                            autocomplete="off">
+                            placeholder="cth: Jurutera Ujian (Test Engineer) / Juruteknik SMT" required autocomplete="off">
                         <small style="color: var(--text-muted); font-size: 0.78rem;">
                             Jawatan yang ingin dimohon atau dinilai kesesuaian kemahirannya.
                         </small>
@@ -802,13 +778,11 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
 
                     <div class="form-group">
                         <label for="nama_syarikat" class="form-label">
-                            <span><i class="fa-solid fa-building" style="color:#c084fc;"></i> Nama Penuh Syarikat <span
-                                    style="color:#ef4444;">*</span></span>
+                            <span><i class="fa-solid fa-building" style="color:#c084fc;"></i> Nama Penuh Syarikat <span style="color:#ef4444;">*</span></span>
                             <span class="badge-step">Input Wajib</span>
                         </label>
                         <input type="text" id="nama_syarikat" name="nama_syarikat" class="custom-input"
-                            placeholder="cth: Inari Technology Sdn Bhd / Intel Corporation / TF-AMD" required
-                            autocomplete="off">
+                            placeholder="cth: Inari Technology Sdn Bhd / Intel Corporation / TF-AMD" required autocomplete="off">
                         <small style="color: var(--text-muted); font-size: 0.78rem;">
                             Syarikat perkilangan elektrik & elektronik (E&E) atau sektor pembuatan berkaitan.
                         </small>
@@ -840,15 +814,12 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
                 <i class="fa-solid fa-brain"></i>
             </div>
             <h3 style="font-size: 1.35rem; color: #f8fafc; margin-bottom: 0.5rem; font-weight: 700;">
-                Menghubungi AI Model ...
+                Menghubungi Harmonis AI...
             </h3>
             <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto 1.5rem auto;">
-                Pengurus HR Maya sedang menilai kesesuaian kemahiran teknikal dan insaniah responden bagi jawatan
-                <strong id="loadingJobText" style="color:#38bdf8;">-</strong> di <strong id="loadingCompanyText"
-                    style="color:#c084fc;">-</strong>.
+                Pengurus HR Maya (30 tahun pengalaman sektor elektrik & elektronik) sedang menilai kesesuaian kemahiran teknikal dan insaniah responden bagi jawatan <strong id="loadingJobText" style="color:#38bdf8;">-</strong> di <strong id="loadingCompanyText" style="color:#c084fc;">-</strong>.
             </p>
-            <div
-                style="display: inline-flex; align-items: center; gap: 0.5rem; color: #a855f7; font-size: 0.85rem; font-weight: 600;">
+            <div style="display: inline-flex; align-items: center; gap: 0.5rem; color: #a855f7; font-size: 0.85rem; font-weight: 600;">
                 <i class="fa-solid fa-spinner fa-spin"></i> Memproses sintesis jurang kemahiran & cadangan intervensi...
             </div>
         </div>
@@ -860,13 +831,12 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
                     <div class="report-title-badge">
                         <i class="fa-solid fa-stamp"></i> Laporan Penilaian Pengurus Sumber Manusia (HR)
                     </div>
-                    <h2 id="reportTargetTitle"
-                        style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; margin-top: 0.5rem; margin-bottom: 0.2rem;">
+                    <h2 id="reportTargetTitle" style="font-size: 1.5rem; font-weight: 800; color: #f8fafc; margin-top: 0.5rem; margin-bottom: 0.2rem;">
                         Penilaian Kesesuaian Kerjaya
                     </h2>
                     <div style="font-size: 0.84rem; color: var(--text-muted);">
                         Sektor: <strong style="color:#e2e8f0;">Perkilangan Elektrik & Elektronik (E&E)</strong> &bull;
-                        Model: <span id="reportModelBadge" style="color:#38bdf8;">Gemini 1.5 Flash</span> &bull;
+                        Model: <span id="reportModelBadge" style="color:#38bdf8;">Harmonis-3.6-flash</span> &bull;
                         Tarikh: <span id="reportTimestamp" style="color:#cbd5e1;">-</span>
                     </div>
                 </div>
@@ -890,10 +860,8 @@ $pageBrandTitle = 'Analisis Kesesuaian Kerjaya AI (Gemini)';
             </div>
         </section>
 
-        <footer
-            style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.85rem;">
-            <p>&copy; <?php echo date('Y'); ?> Sistem Tinjauan IPT Malaysia | Dikuasakan oleh Google Gemini AI &
-                Pemetaan IndSF</p>
+        <footer style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--text-muted); font-size: 0.85rem;">
+            <p>&copy; <?php echo date('Y'); ?> Sistem Tinjauan IPT Malaysia | Dikuasakan oleh harmonis AI & Pemetaan IndSF</p>
         </footer>
     </div>
 
@@ -1034,7 +1002,7 @@ Buat cadangan kepada saya apa yang harus lakukan untu saya mempunya peluang yang
             }
 
             if (!apiKey) {
-                showAlert('Gemini API Key belum ditetapkan. Sila masukkan kunci API anda di dalam fail <code>config.php</code> pada pemalar <code>GEMINI_API_KEY</code>.');
+                showAlert('API Key belum ditetapkan. Sila masukkan kunci API anda di dalam fail <code>config.php</code> pada pemalar <code>GEMINI_API_KEY</code>.');
                 return;
             }
 
@@ -1087,7 +1055,7 @@ Buat cadangan kepada saya apa yang harus lakukan untu saya mempunya peluang yang
                 }
             } catch (err) {
                 console.warn('Backend proxy encounter:', err.message, '- Mencuba sambungan terus dari pelayar...');
-
+                
                 // 2. Sandaran terus melalui pelayar (Direct Client-Side Fetch ke Google Gemini API)
                 try {
                     const clientPrompt = updatePromptPreview();
@@ -1169,3 +1137,4 @@ Buat cadangan kepada saya apa yang harus lakukan untu saya mempunya peluang yang
 </body>
 
 </html>
+
